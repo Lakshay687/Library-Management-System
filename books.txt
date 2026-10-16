@@ -1,0 +1,3 @@
+101|C++ Programming|Bjarne Stroustrup|Programming|Available||
+102|Data Structures|Seymour Lipschutz|Computer Science|Available||
+103|Operating System|Abraham Silberschatz|Computer Science|Issued|Rahul Sharma|

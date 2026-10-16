@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">📚</span><div><b>Libra</b><small>Library Manager</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav active" data-page="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav" data-page="books">▤ <span>All Books</span></button>
+      <button class="nav" data-page="add">＋ <span>Add a Book</span></button>
+      <button class="nav" data-page="search">⌕ <span>Search Books</span></button>
+      <div class="side-label">CIRCULATION</div>
+      <button class="nav" data-page="issue">↗ <span>Issue a Book</span></button>
+      <button class="nav" data-page="return">↩ <span>Return a Book</span></button>
+      <button class="nav" data-page="delete">⌫ <span>Remove a Book</span></button>
+      <div class="sidebar-bottom"><div class="avatar">L</div><div><b>Library Admin</b><small>Student project demo</small></div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><span class="eyebrow">LIBRARY WORKSPACE</span><h1 id="page-title">Dashboard</h1></div><div class="top-right"><span class="today" id="today"></span><div class="profile">LA</div></div></header>
+      <div id="notice" class="notice" role="status"></div>
+      <section class="page active" id="page-dashboard" data-theme="blue">
+        <div class="hero"><div><span class="pill">YOUR READING SPACE</span><h2>Every book has<br>a story to tell.</h2><p>Keep your library organized, one book at a time.</p><button class="primary" data-goto="add">＋ Add a new book</button></div><div class="hero-art">📚<span>✦</span></div></div>
+        <div class="stats"><article class="stat"><span class="stat-icon">📘</span><small>Total books</small><strong id="stat-total">0</strong><em>Books in catalogue</em></article><article class="stat"><span class="stat-icon green">✓</span><small>Available</small><strong id="stat-available">0</strong><em>Ready to borrow</em></article><article class="stat"><span class="stat-icon pink">↗</span><small>Currently issued</small><strong id="stat-issued">0</strong><em>With readers</em></article></div>
+        <div class="section-heading"><div><h2>Recently added</h2><p>A quick look at your catalogue</p></div><button class="text-button" data-goto="books">View all →</button></div>
+        <div class="table-card"><table><thead><tr><th>BOOK</th><th>AUTHOR</th><th>CATEGORY</th><th>STATUS</th></tr></thead><tbody id="recent-body"></tbody></table></div>
+      </section>
+      <section class="page" id="page-books" data-theme="purple"><div class="page-banner"><div><span class="pill">COLLECTION</span><h2>All books</h2><p>Your complete library catalogue, neatly organized.</p></div><span class="banner-art">📚</span></div><div class="section-heading"><div><h2>Book catalogue</h2><p id="book-count">All registered books</p></div><button class="primary" data-goto="add">＋ Add book</button></div><div class="table-card"><table><thead><tr><th>ID</th><th>BOOK</th><th>AUTHOR</th><th>CATEGORY</th><th>STATUS</th></tr></thead><tbody id="books-body"></tbody></table></div></section>
+      <section class="page" id="page-add" data-theme="green"><div class="page-banner"><div><span class="pill">GROW YOUR COLLECTION</span><h2>Add a new book</h2><p>Enter the book details to add it to your library.</p></div><span class="banner-art">🌱📗</span></div><form id="add-form" class="form-card"><div class="form-title"><span>＋</span><div><h2>Book information</h2><p>Fields marked * are required.</p></div></div><div class="form-grid"><label>Book ID *<input id="book-id" type="number" min="1" placeholder="e.g. 106" required></label><label>Book title *<input id="book-name" placeholder="e.g. C++ Programming" required></label><label>Author name *<input id="author" placeholder="e.g. Bjarne Stroustrup" required></label><label>Category<select id="category"><option>Programming</option><option>Computer Science</option><option>Database</option><option>Artificial Intelligence</option><option>Fiction</option><option>Other</option></select></label></div><div class="form-actions"><button class="primary green-btn" type="submit">Add book to library</button><button class="secondary" type="reset">Clear form</button></div></form></section>
+      <section class="page" id="page-search" data-theme="orange"><div class="page-banner"><div><span class="pill">FIND YOUR NEXT READ</span><h2>Search books</h2><p>Search by title, author, category, or book ID.</p></div><span class="banner-art">🔎</span></div><div class="search-card"><label for="search-input">What are you looking for?</label><div class="search-row"><input id="search-input" placeholder="Try “Operating System” or “101”"><button class="primary orange-btn" id="search-btn">Search</button></div><div id="search-results" class="result-list"></div></div></section>
+      <section class="page" id="page-issue" data-theme="pink"><div class="page-banner"><div><span class="pill">CHECKOUT DESK</span><h2>Issue a book</h2><p>Record which reader has borrowed a book.</p></div><span class="banner-art">🎒📕</span></div><form id="issue-form" class="form-card"><div class="form-title"><span>↗</span><div><h2>Issue details</h2><p>Only available books can be issued.</p></div></div><div class="form-grid"><label>Book ID *<input id="issue-id" type="number" placeholder="Enter book ID" required></label><label>Student name *<input id="student-name" placeholder="Reader's full name" required></label><label>Roll number<input id="roll-number" placeholder="e.g. CS-102"></label><label>Issue date<input id="issue-date" type="date" required></label></div><div class="form-actions"><button class="primary pink-btn" type="submit">Confirm issue</button><button class="secondary" type="reset">Clear form</button></div></form></section>
+      <section class="page" id="page-return" data-theme="teal"><div class="page-banner"><div><span class="pill">RETURN DESK</span><h2>Return a book</h2><p>Mark a borrowed book as available again.</p></div><span class="banner-art">↩📘</span></div><form id="return-form" class="form-card"><div class="form-title"><span>↩</span><div><h2>Return details</h2><p>Enter the ID of the book being returned.</p></div></div><div class="form-grid"><label>Book ID *<input id="return-id" type="number" placeholder="Enter book ID" required></label><label>Return date *<input id="return-date" type="date" required></label></div><div id="return-info" class="inline-info">Enter a book ID to check its current status.</div><div class="form-actions"><button class="primary teal-btn" type="submit">Confirm return</button></div></form></section>
+      <section class="page" id="page-delete" data-theme="violet"><div class="page-banner"><div><span class="pill">CATALOGUE CARE</span><h2>Remove a book</h2><p>Remove an item from the catalogue by its ID.</p></div><span class="banner-art">🗑️</span></div><form id="delete-form" class="form-card delete-card"><div class="form-title"><span>!</span><div><h2>Delete a catalogue entry</h2><p>This action cannot be undone.</p></div></div><label>Book ID *<input id="delete-id" type="number" placeholder="Enter book ID" required></label><div id="delete-info" class="inline-info">Enter an ID to preview the book before removing it.</div><div class="form-actions"><button class="primary danger-btn" type="submit">Remove book</button></div></form></section>
+      <footer>📖 Libra Library Manager <span>Built as a beginner C++ project concept</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
